@@ -1,0 +1,74 @@
+/* ---------- Pastas grandes ---------- */
+/* O navegador pula o desenho dos itens fora da tela: rolar milhares de arquivos fica leve */
+.tile { content-visibility: auto; contain-intrinsic-size: auto 124px; }
+.row { content-visibility: auto; contain-intrinsic-size: auto 34px; }
+.content.loading .items { opacity: .55; transition: opacity .2s; }
+.content.loading::after {
+  content: ""; position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--sep); border-top-color: var(--accent); animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Copiar, recortar e arrastar ---------- */
+.tile.cut, .row.cut { opacity: .45; }
+.tile.drop-target, .row.drop-target { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.side-item.drop-target { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.content.drop-target { box-shadow: inset 0 0 0 2px var(--accent), 0 12px 40px var(--shadow); }
+.items.quiet .tile { animation: none; }
+
+/* ---------- Barra de caminho: a pasta atual nunca é espremida ---------- */
+.crumbs .crumb { flex-shrink: 1; min-width: 28px; }
+.crumbs .crumb:last-child { flex-shrink: 0; max-width: 280px; }
+.crumbs .crumb-sep { flex-shrink: 0; }
+
+/* ---------- Caminho digitado ---------- */
+.path-input {
+  width: min(560px, 100%); height: 32px; padding: 0 12px; border-radius: 10px; outline: 0;
+  border: 1px solid var(--accent); background: var(--glass-strong);
+  box-shadow: 0 0 0 3px var(--accent-ring); font-size: 13px; font-weight: 500; user-select: text;
+}
+
+/* ---------- Busca em subpastas ---------- */
+.deep-bar {
+  display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; padding: 0 12px; height: 34px;
+  border-radius: 11px; background: var(--accent-soft); color: var(--text); font-weight: 500; text-align: left;
+}
+.deep-bar .ic { color: var(--accent); }
+.deep-bar span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deep-bar kbd { font: inherit; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--hover); color: var(--text-2); }
+.tile .where { font-size: 10.5px; color: var(--text-3); width: 100%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .where { color: var(--text-3); font-size: 11px; margin-left: 4px; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.sel .where { color: rgba(255,255,255,.7); }
+
+/* ---------- Pré-visualização (espaço) ---------- */
+:root { --ql-bg: #f7f7fa; }
+:root[data-theme="dark"] { --ql-bg: #1d1d26; }
+.ql {
+  position: fixed; inset: 0; z-index: 65; display: grid; place-items: center;
+  background: rgba(0, 0, 0, .35); animation: fade .18s ease both;
+}
+.ql-card {
+  width: min(1100px, calc(100vw - 80px)); height: min(760px, calc(100vh - 80px));
+  border-radius: 24px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--ql-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 30px 80px rgba(0, 0, 0, .45);
+  animation: modalIn .26s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+.ql-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--sep); }
+.ql-title { flex: 1; min-width: 0; }
+.ql-title b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ql-title > span { font-size: 12px; color: var(--text-2); }
+.ql-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
+.ql-media { max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.3); background: #000; }
+img.ql-media { background: transparent; }
+.ql-pdf { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff; }
+.ql-text {
+  width: 100%; height: 100%; margin: 0; overflow: auto; padding: 16px 18px; border-radius: 12px;
+  background: var(--hover); font: 12.5px/1.55 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; user-select: text;
+}
+.ql-icon .big-ic { width: 150px; height: 150px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.25)); }
+.ql-audio { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.ql-audio audio { width: min(480px, 80vw); }
+.ql-none { color: var(--text-2); margin-top: 8px; }
+.ql-body:has(.ql-none) { flex-direction: column; }
+.ql-foot { padding: 8px 20px 12px; font-size: 11.5px; color: var(--text-3); text-align: center; }

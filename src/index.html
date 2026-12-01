@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; media-src 'self' file:; frame-src file:; style-src 'self' 'unsafe-inline'">
+  <title>DH Arquivos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar glass">
+      <div class="brand drag">
+        <div class="brand-mark"></div>
+        <span>DH Arquivos</span>
+      </div>
+      <nav class="side-scroll">
+        <ul class="side-home"><li class="side-item" data-path="dh:home" id="sideHome"></li></ul>
+        <div class="side-section">
+          <div class="side-title">Favoritos</div>
+          <ul id="favList"></ul>
+        </div>
+        <div class="side-section">
+          <div class="side-title">Locais</div>
+          <ul id="placeList"></ul>
+        </div>
+        <div class="side-section">
+          <div class="side-title">Discos</div>
+          <ul id="driveList"></ul>
+        </div>
+      </nav>
+      <button class="side-custom" id="btnCustomize" title="Fundo, cores e tema"></button>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar drag">
+        <div class="pill nav-pill">
+          <button class="icon-btn" id="btnBack" title="Voltar (Alt+←)"></button>
+          <button class="icon-btn" id="btnForward" title="Avançar (Alt+→)"></button>
+        </div>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="spacer"></div>
+        <label class="pill search">
+          <span class="search-ic"></span>
+          <input id="search" type="text" placeholder="Buscar" spellcheck="false">
+        </label>
+        <div class="pill segmented" id="viewSwitch">
+          <button class="seg" data-view="grid" title="Ícones"></button>
+          <button class="seg" data-view="list" title="Lista"></button>
+        </div>
+        <button class="pill icon-btn solo" id="btnMore" title="Mais opções"></button>
+        <button class="pill soft-btn" id="btnRename" title="Renomear vários arquivos de uma vez"><span class="pen"></span>Renomear</button>
+        <button class="primary-btn" id="btnOrganize"><span class="sparkle"></span>Organizar</button>
+      </header>
+
+      <section class="content glass" id="content" tabindex="0">
+        <div class="list-head" id="listHead">
+          <span data-sort="name">Nome</span>
+          <span data-sort="mtime">Modificado</span>
+          <span data-sort="type">Tipo</span>
+          <span data-sort="size">Tamanho</span>
+        </div>
+        <div class="items" id="items"></div>
+        <div class="dash" id="dash" hidden></div>
+        <div class="empty" id="empty" hidden>
+          <div class="empty-ic"></div>
+          <p>Esta pasta está vazia</p>
+        </div>
+      </section>
+
+      <footer class="status" id="status"></footer>
+    </main>
+  </div>
+
+  <div class="menu glass" id="menu" hidden></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal glass" id="modal"></div>
+  </div>
+
+  <div class="toast glass" id="toast" hidden></div>
+
+  <div class="ql" id="ql" hidden></div>
+
+  <script src="icons.js"></script>
+  <script src="renderer.js"></script>
+  <script src="look.js"></script>
+  <script src="transfer.js"></script>
+  <script src="preview.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "name": "explorador-dh",
+  "productName": "DH Arquivos",
+  "version": "1.0.1",
+  "description": "Explorador de arquivos com visual de vidro fosco e busca em todo o computador.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "author": "Dhionathan Ribeiro",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron@38.8.6": true
+  },
+  "build": {
+    "copyright": "© 2026 Dhionathan Ribeiro",
+    "appId": "com.dhionathan.arquivos",
+    "productName": "DH Arquivos",
+    "executableName": "DH Arquivos",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Instalar DH Arquivos ${version}.${ext}",
+      "splashImage": "build/splash.bmp"
+    }
+  }
+}

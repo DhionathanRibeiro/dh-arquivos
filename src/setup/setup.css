@@ -1,0 +1,129 @@
+/* Instalador: mesmas cores neutras e mesma curva de animação do navegador */
+:root {
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --bg: #ffffff;
+  --text: #1d1d1f;
+  --text-2: rgba(0, 0, 0, .55);
+  --text-3: rgba(0, 0, 0, .32);
+  --hover: rgba(0, 0, 0, .055);
+  --line: rgba(0, 0, 0, .08);
+  --field: #f2f2f4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e20;
+    --text: #f5f5f7;
+    --text-2: rgba(255, 255, 255, .6);
+    --text-3: rgba(255, 255, 255, .32);
+    --hover: rgba(255, 255, 255, .07);
+    --line: rgba(255, 255, 255, .08);
+    --field: #2a2a2d;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font); font-size: 13px; color: var(--text); background: var(--bg);
+  user-select: none; -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; }
+.drag { -webkit-app-region: drag; }
+.drag button { -webkit-app-region: no-drag; }
+.ic { display: block; flex: none; }
+[hidden] { display: none !important; }
+
+/* Botões da janela: só minimizar e fechar, bem discretos */
+.top { height: 40px; flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 0 8px; }
+.win-btn { width: 30px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--text-3); transition: background-color .25s var(--ease), color .25s var(--ease); }
+.win-btn:hover { background: var(--hover); color: var(--text); }
+#btnClose:hover { background: #e81123; color: #fff; }
+
+.stage { flex: 1; position: relative; overflow: hidden; }
+.step {
+  position: absolute; inset: 0; padding: 0 56px 8px;
+  display: flex; flex-direction: column;
+  animation: stepIn .6s var(--ease) both;
+}
+.step.out { animation: stepOut .28s ease both; pointer-events: none; }
+.step.back { animation-name: stepInBack; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(28px); filter: blur(6px); } }
+@keyframes stepInBack { from { opacity: 0; transform: translateX(-28px); filter: blur(6px); } }
+@keyframes stepOut { to { opacity: 0; transform: translateX(-16px); filter: blur(4px); } }
+.step.center { align-items: center; justify-content: center; text-align: center; padding-bottom: 36px; }
+
+h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+h2 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.sub { margin: 0; color: var(--text-2); line-height: 1.5; }
+.small { font-size: 11.5px; color: var(--text-3); }
+
+/* Logo e palavras sobem do desfoque, como no instalador do DH Navegador */
+.logo { width: 76px; height: 76px; background: var(--text); -webkit-mask: url("../assets/logo.png") center / contain no-repeat; }
+.rise { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(12px); } }
+
+.actions { margin-top: auto; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-bottom: 28px; }
+.actions .spacer { flex: 1; }
+.btn {
+  height: 34px; padding: 0 18px; border-radius: 10px; font-weight: 600;
+  background: var(--hover); transition: background-color .25s var(--ease), transform .25s var(--ease), opacity .25s var(--ease);
+}
+.btn:hover { background: var(--line); }
+.btn:active { transform: scale(.96); }
+.btn.primary { background: var(--text); color: var(--bg); }
+.btn.primary:hover { opacity: .86; }
+.btn:disabled { opacity: .3; transform: none; }
+.btn.danger { background: #d70015; color: #fff; }
+.link { color: var(--text-3); font-size: 12px; }
+.link:hover { color: var(--text-2); text-decoration: underline; }
+
+/* Termos */
+.terms {
+  flex: 1; min-height: 0; overflow-y: auto; margin: 14px 0 12px; padding: 4px 18px 6px 0;
+  color: var(--text-2); font-size: 12px; line-height: 1.6; user-select: text;
+  -webkit-mask: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+}
+.terms h3 { margin: 14px 0 2px; font-size: 12px; font-weight: 600; color: var(--text); }
+.terms p { margin: 0 0 6px; }
+.terms-end { color: var(--text-3); margin-top: 16px !important; }
+.terms::-webkit-scrollbar { width: 6px; }
+.terms::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+.check { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.toggle { appearance: none; width: 34px; height: 20px; border-radius: 10px; background: var(--line); position: relative; flex: none; margin: 0; transition: background-color .35s var(--ease); }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .4s var(--ease); }
+.toggle:checked { background: var(--text); }
+.toggle:checked::after { transform: translateX(14px); background: var(--bg); }
+
+/* Local de instalação */
+.path {
+  margin-top: 18px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px;
+  border-radius: 12px; background: var(--field); color: var(--text-2);
+}
+.path span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 12.5px; }
+.path .btn { height: 30px; padding: 0 12px; font-size: 12px; background: var(--bg); }
+.opts { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.space { margin-top: 14px; }
+.space.low { color: #d70015; }
+
+/* Progresso */
+.bar { width: 100%; max-width: 380px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin: 22px 0 10px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--text); border-radius: 2px; transition: width .35s var(--ease); }
+.pct { font-variant-numeric: tabular-nums; }
+.file { max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; height: 16px; }
+
+/* Concluído: o check se desenha */
+.done-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--field); margin-bottom: 16px; }
+.done-ic svg path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .7s .25s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.err { color: #d70015; margin-top: 10px; min-height: 18px; }
+
+/* Indicador de etapas */
+.dots { height: 26px; flex: none; display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: width .5s var(--ease), background-color .5s var(--ease); }
+.dots i.on { width: 18px; background: var(--text-2); }
