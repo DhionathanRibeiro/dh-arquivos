@@ -53,7 +53,7 @@ npm run dist       # gera o instalador em dist\
 
 ## Licença: gratuito, proibida a venda
 
-O DH Arquivos foi criado por **Dhionathan Ribeiro** para ajudar a deixar a tecnologia mais acessível e democrática para todo mundo.
+O DH Arquivos foi criado por **[Dhionathan Ribeiro](https://dhribeiro.me)** para ajudar a deixar a tecnologia mais acessível e democrática para todo mundo.
 É gratuito e de código aberto: qualquer pessoa pode baixar, usar, estudar, modificar e compartilhar de graça.
 
 **Este produto não pode ser vendido.** O autor não autoriza a venda em nenhum momento: nem do DH Arquivos, nem de versões modificadas, nem de produtos ou serviços pagos baseados nele. Quem modificar deve manter o aviso de autoria e usar outro nome e outro ícone.
