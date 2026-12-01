@@ -1,16 +1,47 @@
+<p align="center"><img src="docs/capa.png" alt="DH Arquivos"></p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ Baixar a última versão</b></a> ·
+  <a href="#como-instalar">Como instalar</a> ·
+  <a href="#como-usar">Como usar</a> ·
+  <a href="#licença-gratuito-proibida-a-venda">Licença</a>
+</p>
+
 # DH Arquivos
 
-Explorador de arquivos para Windows, com visual de vidro fosco e busca no computador inteiro.
+O explorador de arquivos com vidro fosco, cores e busca no PC inteiro.
 
-## O que faz
-- Navega pelas pastas com miniaturas de fotos e vídeos, cores de pasta e renomear em lote.
-- **Busca no PC inteiro** com `Ctrl+Shift+F`, de qualquer lugar, mesmo com o app fechado na bandeja.
-- Tela de início que mostra o que ocupa espaço em cada disco e sugere como liberar.
-- Arrastar arquivos da busca direto para outros programas.
-- Fica na bandeja e pode iniciar com o Windows.
+<p align="center"><img src="docs/destaque-1.png" alt="Ache qualquer coisa em segundos"></p>
 
-## Instalar
-Baixe `Instalar DH Arquivos.exe` em **Releases** e abra. O Windows pode mostrar "O Windows protegeu o computador" (o app não tem assinatura digital paga): clique em **Mais informações › Executar assim mesmo**.
+## Funções
+
+<p align="center"><img src="docs/funcoes.png" alt="Funções do DH Arquivos"></p>
+
+- **Cores nas pastas:** Pinte as pastas para achar tudo de olho. A cor vai junto quando você move.
+- **Organizar num clique:** Separa a bagunça em Fotos, Vídeos, Músicas e Documentos. E dá para desfazer.
+- **Renomear em lote:** Renomeie dezenas de arquivos de uma vez, com prévia antes de aplicar.
+- **Onde foi meu espaço?:** A tela de Início mostra o que ocupa cada disco e sugere como liberar.
+- **Miniaturas:** Fotos e vídeos aparecem como imagem, não como ícone genérico.
+- **Sempre à mão:** Fica na bandeja e abre junto com o Windows, leve e rápido.
+
+## Como instalar
+
+<p align="center"><img src="docs/instalar.png" alt="Como instalar"></p>
+
+1. **Baixe:** Em **Releases**, baixe **Instalar DH Arquivos.exe**.
+2. **Abra:** Se o Windows avisar, clique em **Mais informações › Executar assim mesmo**.
+3. **Use:** Pronto. Aperte **Ctrl+Shift+F** de qualquer lugar para buscar.
+
+O Windows pode mostrar "O Windows protegeu o computador" porque o app não tem assinatura digital paga. É normal: clique em **Mais informações › Executar assim mesmo**.
+
+## Como usar
+
+- Abra pelo atalho da Área de Trabalho ou pelo ícone na bandeja (perto do relógio).
+- Navegue pelas pastas na barra da esquerda: favoritos, locais e discos.
+- Botão direito numa pasta: cor, favoritar, renomear, mandar para a Lixeira.
+- **Organizar** separa os arquivos da pasta por tipo; dá para desfazer.
+- **Ctrl+Shift+F** abre a busca no PC inteiro, mesmo com o app fechado na bandeja.
+- **Personalizar** (embaixo à esquerda) troca tema, cores e fundo.
 
 ## Rodar pelo código
 Precisa do [Node.js](https://nodejs.org).
